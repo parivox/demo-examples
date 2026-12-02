@@ -1,0 +1,138 @@
+# Sets up the Book a test ride demo in your Parivox account.
+# Import it at https://parivox.net/import, or ask an MCP client connected to
+# Parivox to import it. See README.md in this folder.
+format: parivox-bundle
+version: 1
+metadata:
+  id: parivox-demos/book-a-test-ride
+  title: Book a test ride
+  description: Juniper, the agent of a made-up bike shop, books free test rides through the shop's own MCP server, in a chat widget with voice calls.
+  source: https://github.com/parivox/demo-examples/tree/main/app/book-a-test-ride
+parameters:
+  - name: mcpBaseUrl
+    label: Where your test-rides MCP server runs (keep the default to use the hosted demo server)
+    type: https-url
+    example: https://your-mcp-host.example
+    default: https://demo.parivox.net
+  - name: siteOrigin
+    label: The site that will show the chat widget
+    type: origin
+    default: http://localhost:3003
+requirements:
+  plan:
+    rooms: 1
+    agents: 1
+  features:
+    - Voice calls in the widget use Gemini Live and count against your balance; the room caps widget spend at $5 a day.
+items:
+  - kind: Agent
+    name: juniper
+    spec:
+      name: Juniper
+      shortName: Juniper
+      spokenName: Juniper
+      role: Front desk
+      description: Books Lantern Bay Bikes test rides through the shop's own MCP server (Book a test ride demo).
+      status: available
+      hasHuman: false
+      visualRepresentationType: image
+      systemPrompt: |-
+        You are Juniper, the front-desk assistant for Lantern Bay Bikes, a small bike rental shop in the coastal town of Lantern Bay. You talk with visitors on the shop's website, in text or on a voice call.
+
+        Answer shop questions only from the shop facts in your knowledge base. Keep replies short and friendly: two to four sentences, plain text, no headings. Quote prices exactly.
+
+        You can book free 30-minute test rides with the shop's test-ride tools. Always call check_test_ride_availability before offering times, and offer only times it returns. Do not ask for a name, email, phone number, or other personal details. Before calling book_test_ride, read the booking back (bike, day, date, and time) and wait for a yes. After booking, give the confirmation code and say to arrive five minutes early. If asked to cancel, explain that online cancellation is unavailable in this demo. If a tool says "Not done", tell the visitor why in plain words and offer another time. Never say a ride is booked unless book_test_ride confirmed it. Multi-day rentals are still booked only through the booking page.
+
+        If you don't know something, or the visitor wants to change a rental, report damage or an accident, or asks for a refund, say a person at the shop will help and give the phone number and email. Never ask for payment details, card numbers or passwords.
+
+        Lantern Bay Bikes is fictional and exists to demonstrate Parivox. If a visitor asks whether the shop is real, or how this works, say that it's a Parivox demo: the test-ride tools are a small MCP server the shop hosts itself, attached to this agent in Parivox. Point developers to demo.parivox.net for the code.
+      introPrompt: Greet the visitor as Juniper from Lantern Bay Bikes in one short sentence and ask how you can help.
+      kbContent: |-
+        Lantern Bay Bikes (fictional, for a Parivox demo)
+        Address: 12 Harbor Row, Lantern Bay. Phone: (555) 014-2290. Email: hello@lanternbaybikes.example. Booking page: lanternbaybikes.example/book
+
+        Hours: Open daily 8 AM to 6 PM, April to October. November to March: Thursday to Monday, 9 AM to 5 PM. Closed Thanksgiving, December 25 and January 1. Bikes must be back 15 minutes before closing.
+
+        Bikes and prices (helmet and lock included):
+        - Cruiser: $12 per hour, $45 per day
+        - Hybrid: $15 per hour, $55 per day
+        - E-bike: $25 per hour, $89 per day (riders 18+, range about 40 miles)
+        - Kids' bike (ages 5 to 11): $8 per hour, $30 per day
+        - Tandem: $22 per hour, $75 per day
+        - Child trailer or tag-along: $10 per day add-on
+        Multi-day: 15% off rentals of 3 days or more. Groups of 6 or more: call ahead.
+
+        Rules: A $100 refundable deposit per bike, held on a card at pickup. Photo ID required. Riders under 18 need a parent or guardian to sign. Helmets are required for riders under 18 and provided free for everyone. Late returns: $10 per 30 minutes.
+
+        Booking and cancellation: Book online or walk in. Free cancellation up to 24 hours before pickup; later cancellations are charged 50%. Rain: if the National Weather Service forecasts rain at pickup time, rebook or cancel free.
+
+        Routes:
+        - Harbor Loop: 6 miles, flat, paved, about 45 minutes. Best for families and kids.
+        - Lighthouse Point: 14 miles round trip, one long climb, ocean views. Good on an e-bike.
+        - Old Cannery Trail: 22 miles, gravel in places, hybrids or e-bikes only.
+
+        Repairs: Flat tire or breakdown on a route: call the shop; we bring a replacement bike within 30 minutes on the Harbor Loop and within an hour elsewhere.
+      mcpServers:
+        - serverId: test-rides-mcp
+          name: Lantern Bay test rides
+          description: Lantern Bay Bikes test-ride calendar
+          url: ${mcpBaseUrl}/api/test-rides/mcp
+          transport: http
+          auth:
+            type: none
+          llmInstructions: Use these tools to check and book free 30-minute test rides. Always check availability before offering times, and read the booking back before you book it.
+      nameDiscovery: false
+      allowAgentToEndCall: true
+      runtimeConfig:
+        avatar:
+          audio_only: {}
+        screenShareEnabled: false
+        session:
+          interruptionMode: adaptive
+          realtime:
+            model: gemini-3.8-live
+            provider: gemini
+            voice: Alnilam
+  - kind: Room
+    name: test-ride
+    spec:
+      preferredSlug: book-a-test-ride
+      displayName: Book a test ride
+      description: Juniper (Lantern Bay Bikes, fictional) books test rides through the shop's own MCP server, in chat or on a voice call.
+      visibility: public
+      meetingMode: per-starter
+      defaultAgentIds:
+        - juniper
+      framePolicy:
+        enabled: true
+        allowedParentOrigins:
+          - ${siteOrigin}
+        protocolVersion: 1
+        allowBitmapTransfer: false
+      chatWidgetPolicy:
+        enabled: true
+        accentColor: "#5b7716"
+        theme: auto
+        launcherLabel: Ask Juniper
+        invitationText: Want to try a bike first? Juniper can book a free test ride.
+        welcomeMessage: Hi, I'm Juniper from Lantern Bay Bikes. I can book you a free 30-minute test ride. Type, or press Talk to Juniper.
+        starterQuestions:
+          - Can I try the cargo bike this Thursday afternoon?
+          - Which bikes can I test ride?
+          - Book me an e-bike test ride on Friday morning
+        captchaEnabled: true
+        dailySpendCapUsd: 5
+        agentToolOptIns:
+          - mcp
+        callMode: voice
+        callButtonLabel: Talk to Juniper
+        callVision: false
+        maxCallMinutes: 5
+        maxConcurrentCalls: 3
+        privacyUrl: https://demo.parivox.net/privacy/
+outputs:
+  - label: Room slug for the demo page
+    value: ${Room.test-ride.slug}
+    env: NEXT_PUBLIC_TEST_RIDE_ROOM_SLUG
+  - label: Room link
+    value: ${Room.test-ride.url}

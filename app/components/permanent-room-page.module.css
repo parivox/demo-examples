@@ -1,0 +1,129 @@
+.page,
+.statusPage {
+  min-height: 100vh;
+}
+
+.page {
+  padding: 32px;
+}
+
+.shell {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.header h1,
+.statusCard h1 {
+  margin: 4px 0 0;
+  color: #101b33;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #49617f;
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.openLink {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border: 1px solid #cad5e5;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #244a82;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+.openLink:hover {
+  border-color: #8ca8cf;
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.openLink:focus-visible {
+  outline: 3px solid rgba(48, 112, 205, 0.3);
+  outline-offset: 3px;
+}
+
+.roomPanel {
+  overflow: hidden;
+  padding: 10px;
+  border: 1px solid rgba(35, 62, 103, 0.14);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 24px 65px rgba(17, 37, 70, 0.14);
+}
+
+.room {
+  display: block;
+  width: 100%;
+  min-height: 480px;
+}
+
+.roomPanel [role="alert"] {
+  margin: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e5a8a8;
+  border-radius: 10px;
+  background: #fff5f5;
+  color: #8b2525;
+}
+
+.statusPage {
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.statusCard {
+  width: min(580px, 100%);
+  padding: clamp(28px, 5vw, 48px);
+  border: 1px solid rgba(35, 62, 103, 0.14);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 65px rgba(17, 37, 70, 0.12);
+}
+
+.statusCard p:last-child {
+  margin: 18px 0 0;
+  color: #50617a;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 18px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .roomPanel {
+    padding: 6px;
+    border-radius: 16px;
+  }
+
+  .room {
+    min-height: 420px;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "parivox-demo-page",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -p 3003",
+    "build": "next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:mcp": "node --test mcp/test-rides/test-rides.test.mjs",
+    "mcp:dev": "node mcp/test-rides/dev-server.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.16.1",
+    "@types/qrcode": "1.5.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.6.2"
+  }
+}
