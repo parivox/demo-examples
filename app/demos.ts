@@ -148,7 +148,7 @@ export function bundleFileUrl(demo: Demo): string {
 
 /** Opens the Parivox import page with the demo's bundle.yaml. */
 export function bundleImportUrl(demo: Demo): string {
-  return `https://parivox.net/import?bundle=https://raw.githubusercontent.com/${PUBLIC_EXAMPLES_REPO}/main/${demo.sourcePath}/bundle.yaml`;
+  return `https://workspace.parivox.net/import?bundle=https://raw.githubusercontent.com/${PUBLIC_EXAMPLES_REPO}/main/${demo.sourcePath}/bundle.yaml`;
 }
 
 export function sourceUrl(demo: Demo): string {
