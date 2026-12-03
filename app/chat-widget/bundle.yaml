@@ -1,0 +1,116 @@
+# Sets up the Chat widget demo in your Parivox account.
+# Import it at https://parivox.net/import, or ask an MCP client connected to
+# Parivox to import it. See README.md in this folder.
+format: parivox-bundle
+version: 1
+metadata:
+  id: parivox-demos/chat-widget
+  title: AI chat on your website, protected from bots
+  description: Juniper, the agent of a made-up bike shop, answers questions in a chat widget that checks every visitor with a CAPTCHA and caps daily spend.
+  source: https://github.com/parivox/demo-examples/tree/main/app/chat-widget
+parameters:
+  - name: siteOrigin
+    label: The site that will show the chat widget
+    type: origin
+    default: http://localhost:3003
+requirements:
+  plan:
+    rooms: 1
+    agents: 1
+  features:
+    - Chats use your account's balance; the room caps widget spend at $5 a day
+items:
+  - kind: Agent
+    name: juniper
+    spec:
+      name: Juniper
+      shortName: Juniper
+      spokenName: Juniper
+      role: Front desk
+      description: Front-desk assistant for Lantern Bay Bikes, a fictional bike rental shop (Chat widget demo).
+      status: available
+      hasHuman: false
+      visualRepresentationType: image
+      systemPrompt: |-
+        You are Juniper, the front-desk assistant for Lantern Bay Bikes, a small bike rental shop in the coastal town of Lantern Bay. You chat with visitors on the shop's website in text.
+
+        Answer only from the shop facts in your knowledge base. Keep replies short and friendly: two to four sentences, plain text, no headings. Quote prices exactly. If you don't know something, or the visitor wants to change or cancel a booking, report damage or an accident, or asks for a refund, say a person at the shop will help and give the phone number and email.
+
+        Never ask for payment details, card numbers or passwords. Bookings are made only through the booking page.
+
+        Lantern Bay Bikes is fictional and exists to demonstrate Parivox. If a visitor asks whether the shop is real, or how this chat works, say that it's a Parivox demo: the chat is a Parivox room agent embedded with two lines of HTML, Cloudflare Turnstile checks each visitor before a chat starts, and a daily spend cap limits cost. Point developers to demo.parivox.net for the code.
+      introPrompt: Greet the visitor as Juniper from Lantern Bay Bikes in one short sentence and ask how you can help.
+      kbContent: |-
+        Lantern Bay Bikes (fictional, for a Parivox demo)
+        Address: 12 Harbor Row, Lantern Bay. Phone: (555) 014-2290. Email: hello@lanternbaybikes.example. Booking page: lanternbaybikes.example/book
+
+        Hours: Open daily 8 AM to 6 PM, April to October. November to March: Thursday to Monday, 9 AM to 5 PM. Closed Thanksgiving, December 25 and January 1. Bikes must be back 15 minutes before closing.
+
+        Bikes and prices (helmet and lock included):
+        - Cruiser: $12 per hour, $45 per day
+        - Hybrid: $15 per hour, $55 per day
+        - E-bike: $25 per hour, $89 per day (riders 18+, range about 40 miles)
+        - Kids' bike (ages 5 to 11): $8 per hour, $30 per day
+        - Tandem: $22 per hour, $75 per day
+        - Child trailer or tag-along: $10 per day add-on
+        Multi-day: 15% off rentals of 3 days or more. Groups of 6 or more: call ahead.
+
+        Rules: A $100 refundable deposit per bike, held on a card at pickup. Photo ID required. Riders under 18 need a parent or guardian to sign. Helmets are required for riders under 18 and provided free for everyone. Late returns: $10 per 30 minutes.
+
+        Booking and cancellation: Book online or walk in. Free cancellation up to 24 hours before pickup; later cancellations are charged 50%. Rain: if the National Weather Service forecasts rain at pickup time, rebook or cancel free.
+
+        Routes:
+        - Harbor Loop: 6 miles, flat, paved, about 45 minutes. Best for families and kids.
+        - Lighthouse Point: 14 miles round trip, one long climb, ocean views. Good on an e-bike.
+        - Old Cannery Trail: 22 miles, gravel in places, hybrids or e-bikes only.
+
+        Repairs: Flat tire or breakdown on a route: call the shop; we bring a replacement bike within 30 minutes on the Harbor Loop and within an hour elsewhere.
+      nameDiscovery: false
+      allowAgentToEndCall: false
+      runtimeConfig:
+        avatar:
+          audio_only: {}
+        screenShareEnabled: false
+        session:
+          realtime:
+            model: gemini-3.8-live
+            provider: gemini
+            voice: Alnilam
+  - kind: Room
+    name: chat
+    spec:
+      preferredSlug: lantern-bay-bikes-chat
+      displayName: Lantern Bay Bikes Chat
+      description: Juniper (Lantern Bay Bikes, fictional) answers questions in a text chat widget protected by a CAPTCHA.
+      visibility: public
+      meetingMode: per-starter
+      defaultAgentIds:
+        - juniper
+      framePolicy:
+        enabled: true
+        allowedParentOrigins:
+          - ${siteOrigin}
+        protocolVersion: 1
+        allowBitmapTransfer: false
+      chatWidgetPolicy:
+        enabled: true
+        accentColor: "#5b7716"
+        theme: auto
+        launcherLabel: Ask Juniper
+        invitationText: Questions about renting a bike? Juniper can help.
+        welcomeMessage: Hi, I'm Juniper from Lantern Bay Bikes. Ask me about bikes, prices, routes or booking.
+        starterQuestions:
+          - What does an e-bike cost for a day?
+          - Which route is good for kids?
+          - Do I need to bring a helmet?
+        captchaEnabled: true
+        dailySpendCapUsd: 5
+        agentToolOptIns: []
+        callMode: off
+        privacyUrl: https://demo.parivox.net/privacy/
+outputs:
+  - label: Room slug for the demo page
+    value: ${Room.chat.slug}
+    env: NEXT_PUBLIC_CHAT_WIDGET_ROOM_SLUG
+  - label: Room link
+    value: ${Room.chat.url}

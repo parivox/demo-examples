@@ -133,6 +133,24 @@ export const DEMOS: Demo[] = [
   },
 ];
 
+/**
+ * The public copy of this repository, published by
+ * .github/workflows/publish-examples.yml. Bundle links point here because the
+ * Parivox import page reads the file from the visitor's browser, which can't
+ * read a private repository.
+ */
+export const PUBLIC_EXAMPLES_REPO = "parivox/demo-examples";
+
+/** The demo's bundle.yaml in the public repository. */
+export function bundleFileUrl(demo: Demo): string {
+  return `https://github.com/${PUBLIC_EXAMPLES_REPO}/blob/main/${demo.sourcePath}/bundle.yaml`;
+}
+
+/** Opens the Parivox import page with the demo's bundle.yaml. */
+export function bundleImportUrl(demo: Demo): string {
+  return `https://parivox.net/import?bundle=https://raw.githubusercontent.com/${PUBLIC_EXAMPLES_REPO}/main/${demo.sourcePath}/bundle.yaml`;
+}
+
 export function sourceUrl(demo: Demo): string {
   return `${REPO_URL}/tree/${SOURCE_REF}/${demo.sourcePath}`;
 }

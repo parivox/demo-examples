@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GitHub } from "../components/Icons";
 import SiteShell from "../components/SiteShell";
-import { REPO_URL, SOURCE_REF, demoBySlug, sourceUrl } from "../demos";
+import { REPO_URL, SOURCE_REF, bundleFileUrl, bundleImportUrl, demoBySlug, sourceUrl } from "../demos";
 import ChatWidgetDemo from "./ChatWidgetDemo";
 import CopyableCode from "./CopyableCode";
 
@@ -110,9 +110,28 @@ export default function ChatWidgetDemoPage() {
 
         <section className="demo-section">
           <h2>Add it to your site</h2>
-          <p>Two lines of HTML. Use your own room&rsquo;s slug.</p>
+          <p>Copy this demo into your Parivox account, then add two lines of HTML to your site.</p>
+          <ol className="steps compact">
+            <li>
+              <a href={bundleImportUrl(demo)} target="_blank" rel="noopener noreferrer">
+                Import this demo into Parivox<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              . Sign in, and when asked for <strong>The site that will show the chat widget</strong>, enter your
+              site&rsquo;s exact origin, such as <code>https://www.example.com</code>. It creates Juniper and a room set
+              up like this one. Chats use your account&rsquo;s balance, and the room caps widget spend at $5 a day.
+            </li>
+            <li>Put the room slug the import shows in place of <code>your-room-slug</code>.</li>
+          </ol>
           <CopyableCode code={EMBED_SNIPPET} label="Embed code" />
-          <p>Then, in your Parivox room&rsquo;s settings:</p>
+          <p className="note">
+            The import reads{" "}
+            <a href={bundleFileUrl(demo)} target="_blank" rel="noopener noreferrer">
+              bundle.yaml<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            , a Parivox bundle file you can read first or import with an MCP client. Importing it again updates the same
+            agent and room.
+          </p>
+          <p>To set up a room of your own instead, in your Parivox room&rsquo;s settings:</p>
           <ol className="steps compact">
             <li>
               Make the room public, with a private meeting for each visitor.

@@ -37,7 +37,7 @@ Open [localhost:3003](http://localhost:3003). The READMEs below show the Parivox
 
 | Demo | What you configure |
 | --- | --- |
-| [Text chat](app/chat-widget/README.md) | Public room, framing, widget and CAPTCHA |
+| [Text chat](app/chat-widget/README.md) | Import `bundle.yaml`, or set up a public room, framing, widget and CAPTCHA |
 | [Chat with live voice](app/chat-widget-voice/README.md) | Text widget plus voice calls |
 | [Test-ride booking](app/book-a-test-ride/README.md) | Chat agent with the test-ride MCP server |
 | [Mendy coach](app/mendy/README.md) | Gemini realtime voice, coach agent and zero-retention room |
