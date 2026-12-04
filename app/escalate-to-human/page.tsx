@@ -34,7 +34,7 @@ export default function EscalateToHumanDemoPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Escalate to the on-call team</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Escalate to the on-call team</span>
         </nav>
 
         <header className="demo-hero">
@@ -160,7 +160,7 @@ export default function EscalateToHumanDemoPage() {
           <CopyableCode code={SKILL_CONFIG_SNIPPET} label="Skill configuration" />
           <p className="note">
             The agent can be in a meeting, a phone call or, as here, the chat widget: the embed code is the same as
-            the <Link href="/chat-widget-voice/">voice call demo</Link>. Practice mode needs no ring team, so you can
+            the <Link prefetch={false} href="/chat-widget-voice/">voice call demo</Link>. Practice mode needs no ring team, so you can
             try a policy before you have one.
           </p>
         </section>

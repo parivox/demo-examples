@@ -26,7 +26,7 @@ export default function CallMyPhoneDemoPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Call my phone</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Call my phone</span>
         </nav>
 
         <header className="demo-hero">
@@ -83,7 +83,7 @@ export default function CallMyPhoneDemoPage() {
           </div>
           <p className="note">
             Your number is used only to text the code and place this one call. The room keeps no recording or
-            transcript. See <Link href="/privacy/">demo privacy</Link>.
+            transcript. See <Link prefetch={false} href="/privacy/">demo privacy</Link>.
           </p>
         </section>
 
@@ -128,7 +128,7 @@ export default function CallMyPhoneDemoPage() {
           <CopyableCode code={EMBED_SNIPPET} label="Embed code" />
           <p className="note">
             Add an agent to the room and the visitor can keep talking to it from their phone, as in the{" "}
-            <Link href="/chat-widget-voice/">voice call demo</Link>.
+            <Link prefetch={false} href="/chat-widget-voice/">voice call demo</Link>.
           </p>
         </section>
 

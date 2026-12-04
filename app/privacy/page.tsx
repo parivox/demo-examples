@@ -15,7 +15,7 @@ export default function DemoPrivacyPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Privacy</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Privacy</span>
         </nav>
 
         <header className="demo-hero">
@@ -46,22 +46,22 @@ export default function DemoPrivacyPage() {
               transcript is kept with the chat for the same 30 days.
             </li>
             <li>
-              In the <Link href="/mendy/">Mendy demo</Link>, nothing is kept: the chat, the call transcript and the
+              In the <Link prefetch={false} href="/mendy/">Mendy demo</Link>, nothing is kept: the chat, the call transcript and the
               meeting record are deleted when the session ends, and the session can&rsquo;t be recorded.
             </li>
             <li>
-              In the <Link href="/call-me/">Call me demo</Link>, the call is kept as a meeting in the demo
+              In the <Link prefetch={false} href="/call-me/">Call me demo</Link>, the call is kept as a meeting in the demo
               account, and what you say may be transcribed. It is not recorded. Calls stay in the demo account until we delete them,
               and you can ask us to delete yours at any time (see below).
             </li>
             <li>
-              In the <Link href="/translate/">translated call demo</Link>, nothing is kept: the call, its
+              In the <Link prefetch={false} href="/translate/">translated call demo</Link>, nothing is kept: the call, its
               captions and the meeting record are deleted when it ends, and it can&rsquo;t be recorded. The only
               other person in your call is the one you send the link to.
             </li>
             <li>Each chat is private to you. Other visitors can&rsquo;t see it.</li>
             <li>
-              When you <Link href="/call-juniper/">call Juniper</Link>, the call isn&rsquo;t recorded or transcribed,
+              When you <Link prefetch={false} href="/call-juniper/">call Juniper</Link>, the call isn&rsquo;t recorded or transcribed,
               and its meeting record is deleted when the call ends. The room&rsquo;s call log keeps the time, length
               and the last four digits of your number for 14 days. Twilio, the phone company that carries the call,
               keeps its own call records, including your full number, under{" "}
@@ -71,13 +71,13 @@ export default function DemoPrivacyPage() {
               .
             </li>
             <li>
-              In the <Link href="/call-my-phone/">join from your phone demo</Link>, your phone number is used only to text you a
+              In the <Link prefetch={false} href="/call-my-phone/">join from your phone demo</Link>, your phone number is used only to text you a
               code and place the call you ask for. Parivox deletes it within two days of the call; Twilio, which sends
               the text and places the call, keeps it in its own records. Other people in a call see only its last four digits.
               Nothing said in the call is recorded or kept.
             </li>
             <li>
-              The <Link href="/escalate-to-human/">escalation demo</Link> never brings a person into your chat: its
+              The <Link prefetch={false} href="/escalate-to-human/">escalation demo</Link> never brings a person into your chat: its
               agent is in practice mode, so nobody is rung or emailed when it escalates.
             </li>
           </ul>
@@ -120,6 +120,23 @@ export default function DemoPrivacyPage() {
               Cloudflare&rsquo;s privacy policy
             </a>
             .
+          </p>
+        </section>
+
+        <section className="demo-section">
+          <h2>Counting visits to this site</h2>
+          <p>
+            We count visits to this site from the access logs of our content delivery network (Amazon CloudFront),
+            using a copy of the open-source Umami analytics software that we host ourselves. We do not use cookies or
+            tracking scripts for this. For each page view we record the page, the referring website, the time, your
+            browser, operating system and device type, and the country your network address belongs to.
+          </p>
+          <p>
+            We use your IP address only briefly, to find that country and to tell visits apart through a hash keyed
+            with a secret that changes every month. We delete each month&rsquo;s secret shortly after the month ends,
+            after which the hash cannot be linked back to you. We do not keep IP addresses: raw access logs are
+            deleted once processed, normally within minutes, and copies without IP addresses are kept for 14 days.
+            The page-view counts are kept for 24 months.
           </p>
         </section>
 

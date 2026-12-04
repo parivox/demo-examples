@@ -36,7 +36,7 @@ export default function ChatWidgetVoiceDemoPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Chat widget with voice</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Chat widget with voice</span>
         </nav>
 
         <header className="demo-hero">
@@ -63,7 +63,7 @@ export default function ChatWidgetVoiceDemoPage() {
             <li>Call length, calls at once and daily spend should all have hard limits.</li>
           </ul>
           <p className="note">
-            This builds on the <Link href="/chat-widget/">chat widget with CAPTCHA</Link> demo. Everything there still
+            This builds on the <Link prefetch={false} href="/chat-widget/">chat widget with CAPTCHA</Link> demo. Everything there still
             applies; this page adds the call.
           </p>
         </section>

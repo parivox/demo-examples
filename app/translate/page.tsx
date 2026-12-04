@@ -34,7 +34,7 @@ export default function TranslateDemoPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Translated video call</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Translated video call</span>
         </nav>
 
         <header className="demo-hero">
@@ -79,7 +79,7 @@ export default function TranslateDemoPage() {
           <p className="note">
             Calls hold two people and last up to {SESSION_MINUTES} minutes. Nothing is kept after a call ends. Speech
             is sent to Google for translation, and each listener hears a synthetic version of the speaker&rsquo;s
-            voice. See <Link href="/privacy/">privacy</Link>.
+            voice. See <Link prefetch={false} href="/privacy/">privacy</Link>.
           </p>
         </section>
 

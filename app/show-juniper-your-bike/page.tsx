@@ -47,7 +47,7 @@ export default async function ShowJuniperYourBikePage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Show Juniper your bike</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Show Juniper your bike</span>
         </nav>
 
         <header className="demo-hero">
@@ -135,7 +135,7 @@ export default async function ShowJuniperYourBikePage() {
           <p className="note">
             The camera is on only while you choose, and Juniper sees it only during the call. Nothing from the call
             is kept. Repairs and bookings are made up and disappear a day after the drop-off. Calls are capped in
-            length and number, and the room has a daily spend cap. See <Link href="/privacy/">demo privacy</Link>.
+            length and number, and the room has a daily spend cap. See <Link prefetch={false} href="/privacy/">demo privacy</Link>.
           </p>
         </section>
 
@@ -159,7 +159,7 @@ export default async function ShowJuniperYourBikePage() {
             </li>
             <li>
               <strong>The shop&rsquo;s systems give the answer.</strong> The price and the free times come from the
-              shop&rsquo;s own MCP server, the same pattern as <Link href="/book-a-test-ride/">Book a test ride</Link>.
+              shop&rsquo;s own MCP server, the same pattern as <Link prefetch={false} href="/book-a-test-ride/">Book a test ride</Link>.
               Juniper names the repair; the shop&rsquo;s code prices and books it.
             </li>
             <li>

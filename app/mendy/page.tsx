@@ -31,7 +31,7 @@ export default function MendyDemoPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Mendy, an AI conflict coach</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Mendy, an AI conflict coach</span>
         </nav>
 
         <header className="demo-hero">
@@ -99,7 +99,7 @@ export default function MendyDemoPage() {
           <p className="note">
             Mendy is an AI, for adults 18 and over. It is not a therapist or a crisis service. If you are in danger,
             call your local emergency number. Nothing from a Mendy session is kept after it ends, so copy anything
-            you want to keep before you close the chat. See <Link href="/privacy/">privacy</Link>.
+            you want to keep before you close the chat. See <Link prefetch={false} href="/privacy/">privacy</Link>.
           </p>
         </section>
 

@@ -9,13 +9,13 @@ const DEVELOPERS = "https://dev.parivox.net/";
 export default function SiteHeader() {
   return (
     <header className="site-header">
-      <Link className="brand" href="/" aria-label="Parivox demos home">
+      <Link prefetch={false} className="brand" href="/" aria-label="Parivox demos home">
         <img className="brand-logo" src="/parivox-logo-black.png" alt="Parivox" width={156} height={40} />
         <span className="brand-suffix">Demos</span>
       </Link>
 
       <nav aria-label="Main navigation">
-        <Link href="/">All demos</Link>
+        <Link prefetch={false} href="/">All demos</Link>
         <a href={DEVELOPERS} target="_blank" rel="noopener noreferrer">
           Developers<span className="sr-only"> (opens in a new tab)</span>
           <ExternalLink className="external-icon" />

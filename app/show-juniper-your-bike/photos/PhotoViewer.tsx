@@ -125,7 +125,7 @@ export default function PhotoViewer() {
               Show the photos
             </button>
             <p className="photo-viewer-small">
-              Lantern Bay Bikes is made up for a <Link href="/show-juniper-your-bike/">Parivox demo</Link>. Photos from
+              Lantern Bay Bikes is made up for a <Link prefetch={false} href="/show-juniper-your-bike/">Parivox demo</Link>. Photos from
               Wikimedia Commons, credited on that page.
             </p>
           </div>

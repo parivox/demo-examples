@@ -28,7 +28,7 @@ export default function ChatWidgetDemoPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Chat widget</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Chat widget</span>
         </nav>
 
         <header className="demo-hero">

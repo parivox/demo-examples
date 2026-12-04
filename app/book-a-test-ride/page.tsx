@@ -41,7 +41,7 @@ export default function BookATestRidePage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Book a test ride</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Book a test ride</span>
         </nav>
 
         <header className="demo-hero">
@@ -155,8 +155,8 @@ export default function BookATestRidePage() {
           <CopyableCode code={AGENT_MCP} label="Agent MCP server" />
           <ol className="steps compact">
             <li>
-              Embed the room&rsquo;s chat widget as in the <Link href="/chat-widget/">chat widget demo</Link>, with a
-              call as in the <Link href="/chat-widget-voice/">voice demo</Link> if you like.
+              Embed the room&rsquo;s chat widget as in the <Link prefetch={false} href="/chat-widget/">chat widget demo</Link>, with a
+              call as in the <Link prefetch={false} href="/chat-widget-voice/">voice demo</Link> if you like.
             </li>
             <li>
               In the room&rsquo;s chat widget settings, under the agent&rsquo;s tools, turn on{" "}

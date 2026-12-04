@@ -48,7 +48,7 @@ export default function CallJuniperPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Call Juniper</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Call Juniper</span>
         </nav>
 
         <header className="demo-hero">
@@ -86,7 +86,7 @@ export default function CallJuniperPage() {
             </p>
             <p>
               Juniper is the front desk of Lantern Bay Bikes, a made-up bike rental shop. It&rsquo;s the same agent
-              as the <Link href="/chat-widget/">chat widget</Link> and <Link href="/chat-widget-voice/">voice call</Link>{" "}
+              as the <Link prefetch={false} href="/chat-widget/">chat widget</Link> and <Link prefetch={false} href="/chat-widget-voice/">voice call</Link>{" "}
               demos, answering on a real phone number. Call from any phone. Calls in the US are charged by your phone
               company as an ordinary call.
             </p>
@@ -105,7 +105,7 @@ export default function CallJuniperPage() {
           <p className="note">
             Juniper is an AI, not a person. Calls end after {CALL_MINUTES} minutes. If three people are already
             talking to Juniper, or today&rsquo;s budget for the demo is used up, you&rsquo;ll hear a short message
-            instead. See <Link href="/privacy/">privacy</Link> for what happens to your call.
+            instead. See <Link prefetch={false} href="/privacy/">privacy</Link> for what happens to your call.
           </p>
         </section>
 

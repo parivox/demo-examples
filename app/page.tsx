@@ -31,7 +31,7 @@ export default function DemosHome() {
               ))}
             </ul>
             <h2>
-              <Link href={`/${demo.slug}/`}>{demo.title}</Link>
+              <Link prefetch={false} href={`/${demo.slug}/`}>{demo.title}</Link>
             </h2>
             <dl>
               <dt>The problem</dt>
@@ -40,7 +40,7 @@ export default function DemosHome() {
               <dd>{demo.solution}</dd>
             </dl>
             <div className="card-actions">
-              <Link className="btn btn-primary btn-sm" href={`/${demo.slug}/`}>
+              <Link prefetch={false} className="btn btn-primary btn-sm" href={`/${demo.slug}/`}>
                 Try the demo <ArrowRight />
               </Link>
               {REPO_URL && (

@@ -27,7 +27,7 @@ export default function A2aSupplierDemoPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>A2A supplier hand-off</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>A2A supplier hand-off</span>
         </nav>
 
         <header className="demo-hero">
@@ -119,7 +119,7 @@ export default function A2aSupplierDemoPage() {
           <p className="note">
             Harbor Parts Supply, its parts and prices are made up, and its answers come from fixed data, so the same
             question always gets the same quote. Calls are capped in length and number. See{" "}
-            <Link href="/privacy/">demo privacy</Link>.
+            <Link prefetch={false} href="/privacy/">demo privacy</Link>.
           </p>
         </section>
 

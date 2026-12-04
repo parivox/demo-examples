@@ -39,7 +39,7 @@ export default function CallMeDemoPage() {
     <SiteShell>
       <article className="demo-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Call me</span>
+          <Link prefetch={false} href="/">All demos</Link> <span aria-hidden="true">/</span> <span>Call me</span>
         </nav>
 
         <header className="demo-hero">
@@ -73,7 +73,7 @@ export default function CallMeDemoPage() {
             <p className="kicker">Meet Dana</p>
             <p>
               <strong>Dana Ortiz</strong> is an independent bike fitter who works out of{" "}
-              <Link href="/chat-widget/">Lantern Bay Bikes</Link> (a made-up shop). Dana is with a client most of the
+              <Link prefetch={false} href="/chat-widget/">Lantern Bay Bikes</Link> (a made-up shop). Dana is with a client most of the
               day, so the Call Dana button on Dana&rsquo;s site rings Dana&rsquo;s devices, and when nobody picks up,
               an AI assistant answers and takes a message.
             </p>
@@ -101,7 +101,7 @@ export default function CallMeDemoPage() {
           <p className="note">
             You&rsquo;re talking to an AI assistant, not a person. Calls in this demo may be transcribed and are kept
             in the demo account, so please don&rsquo;t give a real phone number or personal details. See{" "}
-            <Link href="/privacy/">privacy</Link>.
+            <Link prefetch={false} href="/privacy/">privacy</Link>.
           </p>
         </section>
 
