@@ -26,7 +26,31 @@ type Props = {
   inviteUrl?: string;
   onMeetingStarted?: (meetingId: string) => void;
   onMeetingEnded?: () => void;
+  /**
+   * Expand the room over the page once a call starts, as if the visitor had
+   * pressed the expand button in its top-right corner. Desktop only: on a
+   * phone or tablet the embedded room already fills the width.
+   */
+  expandOnMeetingStart?: boolean;
 };
+
+type ExpandableElement = HTMLElement & {
+  expand?: () => void;
+  /** The mount handle, for Parivox embed scripts older than `expand()` on the element. */
+  handle?: { expand?: () => void } | null;
+};
+
+/** Wide viewport with a mouse or trackpad: the controller's own mobile breakpoint is 760px. */
+const DESKTOP_QUERY = "(min-width: 761px) and (hover: hover) and (pointer: fine)";
+
+function isDesktop(): boolean {
+  return typeof window.matchMedia === "function" && window.matchMedia(DESKTOP_QUERY).matches;
+}
+
+function expandRoom(element: ExpandableElement) {
+  if (typeof element.expand === "function") element.expand();
+  else element.handle?.expand?.();
+}
 
 type PermanentRoomElementProps = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> & {
   "room-slug": string;
@@ -61,15 +85,18 @@ export default function PermanentRoomEmbed({
   inviteUrl,
   onMeetingStarted,
   onMeetingEnded,
+  expandOnMeetingStart = false,
 }: Props) {
   const elementRef = useRef<HTMLElement | null>(null);
   // Held in refs so a parent re-render never re-binds the listeners.
   const startedRef = useRef(onMeetingStarted);
   const endedRef = useRef(onMeetingEnded);
+  const expandRef = useRef(expandOnMeetingStart);
   useEffect(() => {
     startedRef.current = onMeetingStarted;
     endedRef.current = onMeetingEnded;
-  }, [onMeetingStarted, onMeetingEnded]);
+    expandRef.current = expandOnMeetingStart;
+  }, [onMeetingStarted, onMeetingEnded, expandOnMeetingStart]);
   const [error, setError] = useState<string | null>(null);
   const nexusOrigin = useMemo(() => normalizeNexusOrigin(baseUrl), [baseUrl]);
 
@@ -84,7 +111,9 @@ export default function PermanentRoomEmbed({
     const handleReady = () => setError(null);
     const handleStarted = (event: Event) => {
       const id = (event as CustomEvent<{ meetingId?: string }>).detail?.meetingId;
-      if (id) startedRef.current?.(id);
+      if (!id) return;
+      startedRef.current?.(id);
+      if (expandRef.current && isDesktop()) expandRoom(element as ExpandableElement);
     };
     const handleEnded = () => endedRef.current?.();
 

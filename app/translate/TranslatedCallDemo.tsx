@@ -16,6 +16,10 @@ import PermanentRoomEmbed from "../components/PermanentRoomEmbed";
  *
  * `invite-url` makes Copy Guest Link inside the call hand out the same link,
  * so the guest lands here, not on rooms.parivox.net.
+ *
+ * On desktop the room expands over the page as soon as the call starts
+ * (`expandOnMeetingStart`), to give a two-way video call room. The visitor can
+ * collapse it with the button in its top-right corner or Escape.
  */
 
 type Props = {
@@ -116,6 +120,7 @@ export default function TranslatedCallDemo({ roomSlug, baseUrl, roomEnvVar }: Pr
         inviteUrl={entry.inviteUrl}
         onMeetingStarted={onMeetingStarted}
         onMeetingEnded={onMeetingEnded}
+        expandOnMeetingStart
       />
     </div>
   );
