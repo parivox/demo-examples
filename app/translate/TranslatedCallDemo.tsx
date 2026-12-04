@@ -96,11 +96,11 @@ export default function TranslatedCallDemo({ roomSlug, baseUrl, roomEnvVar }: Pr
         <p className="widget-status" role="status" data-kind={liveMeetingId ? "open" : "ready"}>
           {liveMeetingId
             ? joiningAsGuest
-              ? "You're in the call. Speak in the language you picked."
-              : "Your call is open. Send the link below to the person you want to talk to."
+              ? "You're in the call. Press Translation in the toolbar to choose your language."
+              : "Your call is open. Choose your language under Translation, then send the link below."
             : joiningAsGuest
-              ? "You were invited to a translated call. Pick the language you speak, then join."
-              : "Pick the language you speak, then start a call."}
+              ? "You were invited to a translated call. Join, then choose your language under Translation."
+              : "Start a call, then choose your language under Translation."}
         </p>
         {joiningAsGuest ? (
           <a className="text-link" href={pagePath()}>

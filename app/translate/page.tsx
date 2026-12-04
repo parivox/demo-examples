@@ -64,14 +64,18 @@ export default function TranslateDemoPage() {
         <section className="demo-section try-it" aria-labelledby="try-it-heading">
           <h2 id="try-it-heading">Try it</h2>
           <ol className="steps compact">
-            <li>Pick the language you speak and start a call. Allow your camera and microphone.</li>
+            <li>Press <strong>Start</strong>, then turn on your camera and microphone in the toolbar.</li>
+            <li>
+              Press <strong>Translation</strong> in the toolbar and choose the language you speak under{" "}
+              <strong>My language</strong>.
+            </li>
             <li>
               Copy the invite link that appears below the status line and send it to someone who speaks another
               language. You can also open it yourself on your phone.
             </li>
             <li>
-              They pick their language and join. Each of you hears the other in your own language, in near real
-              time, with captions.
+              They join from the link and choose their language the same way. Each of you hears the other in your own
+              language, in near real time, with captions.
             </li>
           </ol>
           <TranslatedCallDemo roomSlug={ROOM_SLUG} baseUrl={NEXUS_BASE_URL} roomEnvVar="NEXT_PUBLIC_TRANSLATE_ROOM_SLUG" />
