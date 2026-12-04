@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import PermanentRoomEmbed from "../components/PermanentRoomEmbed";
 
 /**
@@ -17,9 +17,11 @@ import PermanentRoomEmbed from "../components/PermanentRoomEmbed";
  * `invite-url` makes Copy Guest Link inside the call hand out the same link,
  * so the guest lands here, not on rooms.parivox.net.
  *
- * On desktop the room expands over the page as soon as the call starts
- * (`expandOnMeetingStart`), to give a two-way video call room. The visitor can
- * collapse it with the button in its top-right corner or Escape.
+ * On desktop, an invited guest's room expands over the page as soon as they
+ * join (`expandOnMeetingStart`), to give a two-way video call room. The person
+ * who starts the call stays embedded so they can copy the invite link below.
+ * The page also scrolls an invited guest straight to the room, which sits
+ * halfway down the page.
  */
 
 type Props = {
@@ -39,6 +41,7 @@ export default function TranslatedCallDemo({ roomSlug, baseUrl, roomEnvVar }: Pr
   const [entry, setEntry] = useState<{ meetingId?: string; inviteUrl: string } | null>(null);
   const [liveMeetingId, setLiveMeetingId] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const demoRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("meeting")?.trim() ?? "";
@@ -47,6 +50,14 @@ export default function TranslatedCallDemo({ roomSlug, baseUrl, roomEnvVar }: Pr
       inviteUrl: `${pagePath()}?meeting={meetingId}`,
     });
   }, []);
+
+  // An invited guest came for the call, not the explanation above it: bring
+  // the room into view as soon as it renders.
+  useEffect(() => {
+    if (!entry?.meetingId) return;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    demoRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }, [entry]);
 
   const onMeetingStarted = useCallback((meetingId: string) => {
     setLiveMeetingId(meetingId);
@@ -80,7 +91,7 @@ export default function TranslatedCallDemo({ roomSlug, baseUrl, roomEnvVar }: Pr
   };
 
   return (
-    <div className="widget-demo">
+    <div className="widget-demo" ref={demoRef}>
       <div className="widget-toolbar">
         <p className="widget-status" role="status" data-kind={liveMeetingId ? "open" : "ready"}>
           {liveMeetingId
@@ -120,7 +131,7 @@ export default function TranslatedCallDemo({ roomSlug, baseUrl, roomEnvVar }: Pr
         inviteUrl={entry.inviteUrl}
         onMeetingStarted={onMeetingStarted}
         onMeetingEnded={onMeetingEnded}
-        expandOnMeetingStart
+        expandOnMeetingStart={joiningAsGuest}
       />
     </div>
   );

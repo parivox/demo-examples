@@ -64,14 +64,10 @@ export default function TranslateDemoPage() {
         <section className="demo-section try-it" aria-labelledby="try-it-heading">
           <h2 id="try-it-heading">Try it</h2>
           <ol className="steps compact">
+            <li>Pick the language you speak and start a call. Allow your camera and microphone.</li>
             <li>
-              Pick the language you speak and start a call. Allow your camera and microphone. On a computer the call
-              expands to fill the window.
-            </li>
-            <li>
-              Use <strong>Copy Guest Link</strong> under Attendees in the call (or collapse the call and copy the invite
-              link that appears below the status line) and send it to someone who speaks another language. You can
-              also open it yourself on your phone.
+              Copy the invite link that appears below the status line and send it to someone who speaks another
+              language. You can also open it yourself on your phone.
             </li>
             <li>
               They pick their language and join. Each of you hears the other in your own language, in near real
