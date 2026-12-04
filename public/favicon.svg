@@ -1,6 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#151815"/>
-  <rect x="17" y="34" width="7" height="13" rx="3.5" fill="#c7ff3d"/>
-  <rect x="28.5" y="18" width="7" height="29" rx="3.5" fill="#c7ff3d"/>
-  <rect x="40" y="29" width="7" height="18" rx="3.5" fill="#c7ff3d"/>
+  <rect width="64" height="64" rx="14" fill="#3AC9A7"/>
+  <path
+    fill="#000000"
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    transform="translate(32 32) scale(0.8 1.2) translate(-32 -32)"
+    d="
+      M15 47V17H33
+      C43.5 17 49 22.5 49 30
+      C49 37.5 43.5 39 33 39
+      H23V47H15Z
+
+      M26 31H32.6
+      C35.4 31 37 29.8 37 28
+      C37 26.2 35.4 25 32.6 25
+      H26V31Z
+    "
+  />
 </svg>

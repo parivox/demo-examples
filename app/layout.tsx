@@ -6,7 +6,13 @@ export const metadata: Metadata = {
   title: { default: "Parivox Demos", template: "%s | Parivox Demos" },
   description:
     "Working demos of real problems solved with Parivox voice, video and chat agents, each with open-source code you can copy.",
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
