@@ -164,6 +164,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .breadcrumbs { padding-top: 28px; color: var(--text-soft); font-size: 14px; }
 .breadcrumbs a { text-decoration: underline; text-underline-offset: 4px; }
 .demo-hero { padding: clamp(2rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem); border-bottom: 1px solid var(--line); }
+.demo-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .demo-section { padding: 40px 0 8px; color: var(--text-body); line-height: 1.65; }
 .demo-section h2 { margin: 0 0 14px; color: var(--ink); font-size: 30px; letter-spacing: -0.03em; }
 .demo-section p { max-width: 70ch; margin: 0 0 16px; }

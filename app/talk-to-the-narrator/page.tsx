@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CopyableCode from "../chat-widget/CopyableCode";
 import { GitHub } from "../components/Icons";
+import ConsultingLink from "../components/ConsultingLink";
 import SiteShell from "../components/SiteShell";
 import { REPO_URL, SOURCE_REF, demoBySlug, sourceUrl } from "../demos";
 import NarratorDemo from "./NarratorDemo";
@@ -65,11 +66,14 @@ export default function TalkToTheNarratorPage() {
           <p className="kicker">Demo · Build and deploy your own agent</p>
           <h1>{demo.title}</h1>
           <p className="lede">{demo.solution}</p>
-          {REPO_URL && (
-            <a className="btn btn-outline btn-sm" href={sourceUrl(demo)} target="_blank" rel="noopener noreferrer">
-              <GitHub /> View this demo&rsquo;s code<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
+          <div className="demo-hero-actions">
+            {REPO_URL && (
+              <a className="btn btn-outline btn-sm" href={sourceUrl(demo)} target="_blank" rel="noopener noreferrer">
+                <GitHub /> View this demo&rsquo;s code<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+            <ConsultingLink from="narrator" />
+          </div>
         </header>
 
         <section className="demo-section problem">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import ChatWidgetDemo from "../chat-widget/ChatWidgetDemo";
 import CopyableCode from "../chat-widget/CopyableCode";
 import { GitHub } from "../components/Icons";
+import ConsultingLink from "../components/ConsultingLink";
 import SiteShell from "../components/SiteShell";
 import { REPO_URL, SOURCE_REF, demoBySlug, sourceUrl } from "../demos";
 
@@ -41,11 +42,14 @@ export default function EscalateToHumanDemoPage() {
           <p className="kicker">Demo · Escalate to a human</p>
           <h1>{demo.title}</h1>
           <p className="lede">{demo.solution}</p>
-          {REPO_URL && (
-            <a className="btn btn-outline btn-sm" href={sourceUrl(demo)} target="_blank" rel="noopener noreferrer">
-              <GitHub /> View this demo&rsquo;s code<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
+          <div className="demo-hero-actions">
+            {REPO_URL && (
+              <a className="btn btn-outline btn-sm" href={sourceUrl(demo)} target="_blank" rel="noopener noreferrer">
+                <GitHub /> View this demo&rsquo;s code<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+            <ConsultingLink from="handoff" />
+          </div>
         </header>
 
         <section className="demo-section problem">
