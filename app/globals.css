@@ -424,3 +424,15 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible, input:focus-vis
 .answer-list { margin: 0; padding-left: 1.2em; }
 .answer-list li { margin-bottom: 6px; }
 .demo-section li code { overflow-wrap: anywhere; }
+
+/* Talk to the narrator */
+.narrator-player { margin: 0 0 16px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
+.narrator-header h3 { margin: 0 0 14px; color: var(--ink); font-size: 22px; letter-spacing: -0.02em; }
+.narrator-header .kicker { margin-bottom: 6px; }
+.narrator-player audio[controls] { display: block; width: 100%; margin-bottom: 12px; }
+.narrator-caption { min-height: 4.8em; margin: 0 0 14px !important; color: var(--text-body); font-size: 16px; line-height: 1.6; }
+.narrator-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 14px; }
+.narrator-suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.narrator-suggestions .note { margin: 0; }
+.narrator-live { padding-top: 4px; }
+.narrator-live .widget-status { margin-bottom: 12px !important; }

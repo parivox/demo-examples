@@ -72,6 +72,16 @@ export const DEMOS: Demo[] = [
     sourcePath: "app/escalate-to-human",
   },
   {
+    slug: "talk-to-the-narrator",
+    title: "Talk to the narrator of an audio story",
+    problem:
+      "A recorded story or lesson is one-way: a listener with a question has to stop, search elsewhere and find their place again.",
+    solution:
+      "Pause the Keeper of Kenwood at any point and ask its narrator about what you just heard. Your own backend starts a Parivox agent that knows exactly how far you got, and the agent sends you back to the story when you're ready.",
+    tags: ["Agent dispatch API", "Voice", "Page actions"],
+    sourcePath: "app/talk-to-the-narrator",
+  },
+  {
     slug: "call-juniper",
     title: "Call an AI agent on a real phone number",
     problem:

@@ -42,6 +42,7 @@ Open [localhost:3003](http://localhost:3003). The READMEs below show the Parivox
 | [Test-ride booking](app/book-a-test-ride/README.md) | Chat agent with the test-ride MCP server |
 | [Mendy coach](app/mendy/README.md) | Gemini realtime voice, coach agent and zero-retention room |
 | [Escalate to a human](app/escalate-to-human/README.md) | Escalation skill in practice mode |
+| [Talk to the narrator](app/talk-to-the-narrator/README.md) | Import `bundle.yaml`, then run the backend with your developer key and LiveKit project |
 | [Call Juniper](app/call-juniper/README.md) | Inbound phone line with the agent answering |
 | [Call Me](app/call-me/README.md) | CAPTCHA and answering-machine agent |
 | [Join from your phone](app/call-my-phone/README.md) | Outbound phone support and a verified visitor number |

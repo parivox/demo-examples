@@ -1,0 +1,50 @@
+{
+  "id": "birth-of-a-town",
+  "version": "0f011a750cdcfc4f",
+  "title": "Birth of a Town",
+  "storyTitle": "The Keeper of Kenwood",
+  "author": "David Levine",
+  "audio": "/talk-to-the-narrator/birth-of-a-town.m4a",
+  "duration": 210.65,
+  "cues": [
+    {
+      "start": 0.5,
+      "end": 54.28,
+      "text": "Now I stand tall and strong, a quiet guardian at the heart of a vibrant new world unfolding around me. The land buzzes with fresh energy, alive with movement and possibility. Humans gather daily beneath my branches, their conversations excited and eager. Nearby, men lay iron tracks upon the earth, lines of promise stretching toward horizons I cannot see. Soon, I feel the ground tremble gently as powerful machines, breathing smoke and steam, thunder through the valley, their voices mighty yet strangely captivating."
+    },
+    {
+      "start": 54.28,
+      "end": 96.02,
+      "text": "The humans name this place Kenwood, a name softly whispered through leaves and carried gently on the breeze. I sense pride in their voices as they build homes, raise children, and plant new vineyards, reclaiming dreams once lost. Life blossoms in waves of activity, swirling around me like music. The stone station they construct near me becomes the heartbeat of the town, its steady rhythm echoed in the footsteps of those arriving and departing, carrying dreams, hopes, and stories."
+    },
+    {
+      "start": 96.02,
+      "end": 130.96,
+      "text": "My branches provide welcome shade for these new lives—families sharing picnics, lovers exchanging whispered promises, and elders recounting memories beneath my spreading leaves. Their laughter and joy nourish me in ways sunlight and rain alone cannot. Though their voices are different from those of long ago, I feel warmth as I become part of their lives, a silent confidant in their joys and sorrows."
+    },
+    {
+      "start": 130.96,
+      "end": 166.94,
+      "text": "On a bright morning, the village gathers around me in celebration. Music fills the air, mingling with laughter and the delighted shouts of children playing beneath my limbs. For a moment, my heart feels lighter than ever before. It is as if the humans have finally found harmony with this land again, however briefly. I rustle my leaves gently, hoping to encourage their happiness, subtly guiding their moods toward peace and unity."
+    },
+    {
+      "start": 166.94,
+      "end": 210.15,
+      "text": "As twilight arrives, quiet settles once more beneath my branches, stars glittering softly above. I listen carefully, savoring whispers exchanged beneath my protective embrace. Tonight, Kenwood breathes gently, its dreams rising like mist toward the night sky. Deep within me, a sense of purpose grows stronger—I have become the keeper of stories, the silent, steadfast center around which the community weaves its memories and hopes."
+    }
+  ],
+  "followUps": {
+    "railroad": {
+      "question": "When did the railroad reach Kenwood?",
+      "answer": "Regular train service began in June of eighteen eighty-eight. The Kenwood Depot’s history says the village was called South Los Guilicos then. The village and depot took the name Kenwood in eighteen ninety-five.",
+      "source": "https://kenwooddepot.com/pub/htdocs/history.html",
+      "audio": "/talk-to-the-narrator/answer-railroad.m4a"
+    },
+    "basalt": {
+      "question": "Why is the depot built of stone?",
+      "answer": "The depot was built with basalt quarried nearby. The Kenwood Depot’s history points out that local basalt also traveled by rail as paving stone. The building is a reminder of what the railroad carried away as well as what it brought here.",
+      "source": "https://www.kenwooddepot.com/pub/article/125-years-of-stone-standing-strong.html",
+      "audio": "/talk-to-the-narrator/answer-basalt.m4a"
+    }
+  }
+}
