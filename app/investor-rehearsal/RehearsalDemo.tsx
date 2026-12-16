@@ -12,7 +12,8 @@ import PermanentRoomEmbed from "../components/PermanentRoomEmbed";
  * - Partner: a person plays the investor. The founder starts a call and sends
  *   the invite link; whoever opens it (this page with `?meeting=<id>`) joins
  *   that call. `invite-url` makes Copy Guest Link inside the call hand out the
- *   same link.
+ *   same link, which matters because the room expands over the page on
+ *   desktop once a call starts (so the chat panel with the report fits).
  */
 
 type Mode = "solo" | "partner";
@@ -98,7 +99,7 @@ export default function RehearsalDemo({ soloRoomSlug, partnerRoomSlug, baseUrl }
     : liveMeetingId
       ? mode === "solo"
         ? "Morgan is asking the first question. Answer out loud."
-        : "Send the invite link below to the person playing the investor."
+        : "Send your investor the invite link below, or use Copy Guest Link inside the call."
       : mode === "solo"
         ? "Press Start, allow your microphone, and Morgan will ask the first question."
         : "Press Start, then send the invite link that appears to your investor.";
@@ -160,7 +161,9 @@ export default function RehearsalDemo({ soloRoomSlug, partnerRoomSlug, baseUrl }
         inviteUrl={mode === "partner" ? entry.inviteUrl : undefined}
         onMeetingStarted={onMeetingStarted}
         onMeetingEnded={onMeetingEnded}
-        expandOnMeetingStart={joiningAsGuest}
+        // Expand for everyone on desktop: the chat panel, where the report
+        // link appears, needs the width.
+        expandOnMeetingStart
       />
     </div>
   );

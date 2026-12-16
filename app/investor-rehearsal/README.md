@@ -12,7 +12,9 @@ second report compares the two takes.
 
 - `page.tsx` holds the copy and the step-by-step script.
 - `RehearsalDemo.tsx` switches between the rooms, reads `?meeting=` for an
-  invited investor and shows the invite link, like `../translate/`.
+  invited investor and shows the invite link, like `../translate/`. On desktop
+  it expands the room over the page once a call starts, so the chat panel
+  (where the report link appears) has room.
 - `bundle.yaml` holds both agents and both rooms.
 - The coaching server is in `../../mcp/investor-rehearsal/`.
 
