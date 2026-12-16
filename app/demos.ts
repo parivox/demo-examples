@@ -141,6 +141,16 @@ export const DEMOS: Demo[] = [
     tags: ["Agent vision", "Chat widget", "MCP"],
     sourcePath: "app/show-juniper-your-bike",
   },
+  {
+    slug: "investor-rehearsal",
+    title: "Rehearse an investor pitch out loud, with a coach",
+    problem:
+      "Founders rehearse pitches alone or not at all, and the habit that costs the most, selling past the investor's yes, is easy to hear in others and hard to notice in yourself.",
+    solution:
+      "Pitch to Morgan, an AI investor, or to a friend. Coach, a second agent, listens silently, reviews the exchange with a coaching MCP server, and lets you retry the one answer that slipped. The report compares both takes.",
+    tags: ["MCP", "Multi-agent", "Voice"],
+    sourcePath: "app/investor-rehearsal",
+  },
 ];
 
 /**

@@ -49,6 +49,7 @@ Open [localhost:3003](http://localhost:3003). The READMEs below show the Parivox
 | [Translated video call](app/translate/README.md) | Translation and per-visitor room with invitations |
 | [A2A supplier handoff](app/a2a-supplier/README.md) | An agent with a reachable A2A supplier |
 | [Bike camera and repairs](app/show-juniper-your-bike/README.md) | Camera, vision, and the repair MCP server |
+| [Investor rehearsal](app/investor-rehearsal/README.md) | Import `bundle.yaml`: two agents, a solo and a partner room, and the coaching MCP server |
 
 Run `npm run mcp:dev` in a second terminal for the two booking examples. Their activity feeds default to the local server on port 8787. The hosted Parivox agent needs its own reachable HTTPS MCP URL. Use disposable demo data in any reachable test instance. Plan on authentication, per-user authorization and data isolation, throttles, and retention controls before adapting a booking server for real customers. See the [MCP server README](mcp/test-rides/README.md).
 

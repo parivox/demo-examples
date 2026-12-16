@@ -18,6 +18,15 @@ and `server/narrator/episode.json`, and the narrator prompt in
 © David Levine, used here with permission. They are not covered by the MIT
 license. Replace them with your own story when adapting the example.
 
+The coaching rules in `mcp/investor-rehearsal/` and the agent prompts in
+`app/investor-rehearsal/bundle.yaml` adapt [Quiet Confidence
+v3.5](https://github.com/storied-inc/quiet-confidence) by Michael Margolis,
+© 2026 Get Storied, Inc., licensed under [CC BY
+4.0](https://creativecommons.org/licenses/by/4.0/). Parivox adapted the
+material for spoken rehearsal and transcript coaching. Keep this notice if you
+redistribute them. The investor rehearsal is an independent Parivox demo and is
+not endorsed by Storied. "Quiet Confidence" is Storied's name for its method.
+
 The Parivox name, logos, and marks remain subject to Parivox's trademark rights.
 Replace Parivox branding with your own when adapting the site. The MIT license
 does not confer trademark rights.

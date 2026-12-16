@@ -5,3 +5,4 @@ out/
 .env.*
 !.env.local.example
 *.tsbuildinfo
+mcp/investor-rehearsal/stack.generated.json
